@@ -1,0 +1,21 @@
+DİZGİ
+
+Gerekenler
+1. Node.js 20 veya üstü (https://nodejs.org)
+2. LaTeX derleyicisi: MiKTeX (https://miktex.org/download) veya TeX Live
+3. Claude bağlantısı, ikisinden biri:
+   - Claude Code kurulu ve giriş yapılmış (Claude aboneliğini kullanır)
+   - Anthropic API anahtarı (kullandıkça ödenir)
+
+Açmak: Dizgi.bat dosyasına çift tıkla. Siyah pencere açık kaldığı sürece çalışır.
+Kapatmak: O pencereyi kapat.
+
+Dosyaların nerede?
+- Makale dosyaların kendi klasöründe kalır. Yan dosyalar (.aux, .log) oraya yazılmaz.
+- Derleme dosyaları, ayarlar ve Claude değişikliklerinden önceki yedekler: %LOCALAPPDATA%\Dizgi
+- Kaldırmak için bu klasörü ve %LOCALAPPDATA%\Dizgi klasörünü sil.
+
+Kısayollar
+Ctrl+Enter derle, Ctrl+S kaydet, Ctrl+F bul, PDF'te çift tık koddaki yeri açar.
+
+Kullanılan açık kaynak kütüphaneler: CodeMirror (MIT), PDF.js (Apache 2.0).

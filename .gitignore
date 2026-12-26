@@ -1,0 +1,6 @@
+node_modules/
+*.log
+.env*
+
+# Settings can hold an API key. The app keeps them outside this folder; never commit a copy.
+ayarlar.json

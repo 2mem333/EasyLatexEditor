@@ -1,0 +1,25 @@
+{
+  "name": "easy-latex-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple local LaTeX editor with live PDF preview, code-to-PDF sync and a built-in Claude assistant.",
+  "author": "Melih Efe Sevinç",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "esbuild src/editor.mjs --bundle --minify --format=esm --target=chrome120 --legal-comments=eof --outfile=web/lib/editor.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/search": "6.7.3",
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/legacy-modes": "6.5.5",
+    "@lezer/highlight": "1.2.5"
+  }
+}

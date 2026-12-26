@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dizgi</title><link rel="icon" href="icon.svg"><script src="tema.js"></script><link rel="stylesheet" href="style.css"></head>
+<body>
+<header id="bar" hidden>
+  <button id="project" class="ghost strong" title="Başka klasör aç"></button>
+  <label class="field">Ana dosya <select id="main"></select></label>
+  <label class="field">Motor <select id="engine"><option value="">Otomatik</option><option>pdflatex</option><option>xelatex</option><option>lualatex</option></select></label>
+  <span class="grow"></span>
+  <button id="toggle-files" class="ghost" aria-pressed="true">Dosyalar</button>
+  <button id="toggle-chat" class="ghost" aria-pressed="true">Claude</button>
+  <button id="open-settings" class="ghost">Ayarlar</button>
+  <button id="compile" class="primary" title="Ctrl+Enter">Derle</button>
+</header>
+<main id="work" hidden>
+  <nav id="files" aria-label="Dosyalar"><div class="head"><span>Dosyalar</span><button id="new-file" class="ghost small">Yeni</button></div><div id="tree"></div></nav>
+  <div class="split bridge" data-pane="files" data-side="left">
+    <span class="grip"></span><button id="fold-files" class="fold" aria-expanded="true" title="Dosyaları gizle" aria-label="Dosyaları gizle"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg></button><span class="grip"></span>
+  </div>
+  <section id="editor-pane"><div class="head"><span id="filename">Dosya seçilmedi</span><span id="dirty"></span></div><div id="editor"></div>
+    <div id="problems" hidden><div class="head"><span id="problems-title"></span><span class="grow"></span><button id="ask-fix" class="ghost small">Claude'a sor</button><button id="show-log" class="ghost small">Tam günlük</button><button id="hide-problems" class="ghost small">Kapat</button></div><div id="problem-list"></div></div>
+  </section>
+  <div class="split bridge" data-pane="pdf-pane">
+    <div class="sync"><button id="show-pdf" title="İmlecin PDF'teki yerine git" aria-label="İmlecin PDF'teki yerine git"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button><button id="show-code" title="PDF'teki yerin koduna git" aria-label="PDF'teki yerin koduna git"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5"/></svg></button></div>
+    <span class="grip"></span><button id="fold-pdf" class="fold" aria-expanded="true" title="PDF'i gizle" aria-label="PDF'i gizle"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button><span class="grip"></span>
+  </div>
+  <section id="pdf-pane"><div class="head"><span id="status" role="status"></span><span id="pdf-info" class="hint"></span><button id="zoom-out" class="ghost small" aria-label="Küçült">−</button><button id="zoom-fit" class="ghost small" title="Genişliğe sığdır"><span id="zoom">Sığdır</span></button><button id="zoom-in" class="ghost small" aria-label="Büyüt">+</button><button id="save-pdf" class="ghost small" disabled>İndir</button><label class="switch" title="Yazmayı bırakınca kendiliğinden derle"><input type="checkbox" id="auto">Otomatik</label></div><div id="pdf"><p class="empty">Derle'ye bas, PDF burada görünsün.</p></div></section>
+  <div class="split" data-pane="chat-pane"></div>
+  <aside id="chat-pane" aria-label="Claude"><div class="head"><span>Claude</span><span class="grow"></span><button id="new-chat" class="ghost small">Yeni sohbet</button></div>
+    <div id="messages" aria-live="polite"></div>
+    <form id="ask"><div id="selection" hidden></div><textarea id="input" rows="3" placeholder="Ne değiştirelim? Metin seçersen onun üzerinde çalışır." aria-label="Mesaj"></textarea><div class="row"><span class="hint">Enter gönderir, Shift+Enter alt satır</span><button id="send" class="primary">Gönder</button></div></form>
+  </aside>
+</main>
+<section id="welcome" hidden><div class="inner"><h1>Dizgi</h1><p>Makalenin klasörünü aç. Dosyaların yerinde kalır, Claude'un her değişikliği önce sana sorulur.</p><button id="pick" class="primary big">Klasör aç</button><div id="recents"></div><div id="checks"></div></div></section>
+<dialog id="browser"><h2>Klasör seç</h2><form id="path-form" class="row"><input id="path" aria-label="Klasör yolu" spellcheck="false"><button class="ghost">Git</button></form><div id="dirs"></div><div class="row end"><span id="tex-count" class="hint grow"></span><button id="browser-cancel" class="ghost">Vazgeç</button><button id="browser-open" class="primary">Bu klasörü aç</button></div></dialog>
+<dialog id="settings"><h2>Ayarlar</h2><form method="dialog" id="settings-form">
+  <div class="pair">
+  <fieldset><legend>Tema</legend><div class="themes"><label><input type="radio" name="theme" value="light"><i class="swatch light"></i>Açık</label><label><input type="radio" name="theme" value="dark"><i class="swatch night"></i>Koyu</label></div></fieldset>
+  <fieldset><legend>Dil</legend><div class="themes"><label><input type="radio" name="lang" value="tr"><span lang="tr">Türkçe</span></label><label><input type="radio" name="lang" value="en"><span lang="en">English</span></label></div></fieldset>
+  </div>
+  <fieldset><legend>Claude bağlantısı</legend>
+    <label class="radio"><input type="radio" name="provider" value="cli"><span><b>Claude Code</b><small id="cli-state"></small></span></label>
+    <div class="sub" data-for="cli"><label>Model <select id="cli-model"><option value="">Claude Code'un varsayılanı</option><option value="sonnet">Sonnet</option><option value="opus">Opus</option><option value="haiku">Haiku</option></select></label></div>
+    <label class="radio"><input type="radio" name="provider" value="api"><span><b>API anahtarı</b><small>Abonelikten ayrı, kullandıkça ödenir. Anahtar bu bilgisayarda düz metin olarak saklanır.</small></span></label>
+    <div class="sub" data-for="api"><label>Model <select id="api-model"><option value="claude-sonnet-5-6">Sonnet 5.6</option><option value="claude-opus-5-6">Opus 5.6</option><option value="claude-haiku-5-5">Haiku 5.5</option></select></label><label>Anahtar <input id="api-key" type="password" autocomplete="off"></label><button type="button" id="clear-key" class="ghost small">Kayıtlı anahtarı sil</button></div>
+  </fieldset>
+  <fieldset id="rules-set"><legend>Bu proje için kalıcı talimat</legend><textarea id="rules" rows="4" placeholder="Örnek: Yaptığın her değişikliği \rev{...} içine al."></textarea></fieldset>
+  <fieldset><legend>LaTeX</legend><p id="tex-state"></p><label>Derleyici klasörü (bulunamazsa) <input id="tex-dir" spellcheck="false" placeholder="C:\Program Files\MiKTeX\miktex\bin\x64"></label></fieldset>
+  <div class="row end"><button type="button" id="settings-cancel" class="ghost">Vazgeç</button><button class="primary" value="ok">Kaydet</button></div></form></dialog>
+<dialog id="ask-box"><form method="dialog"><h2 id="ask-title"></h2><p id="ask-text"></p><input id="ask-input" hidden spellcheck="false"><div class="row end" id="ask-buttons"></div></form></dialog>
+<dialog id="log-box"><div class="row"><h2 class="grow">Derleme günlüğü</h2><button id="log-close" class="ghost">Kapat</button></div><pre id="log"></pre></dialog>
+<div id="toast" role="alert" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>
